@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover music, fiction, articles and activities that match your mood."
+    />
+    <title>Moodify | Every mood has its own little world</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- NAVIGATION -->
+    <header class="navbar">
+      <a href="#home" class="logo">moodify<span>.</span></a>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#discover">Discover</a>
+        <a href="#explore">Explore</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <a href="#discover" class="nav-button">Find your mood</a>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <span class="eyebrow">A LITTLE SPACE FOR YOU</span>
+
+          <h1>
+            Every mood has its own
+            <span>little world.</span>
+          </h1>
+
+          <p>
+            Music for your feelings, stories for your imagination, and little
+            moments to make your day better. Discover something that matches
+            you.
+          </p>
+
+          <a href="#discover" class="primary-button">
+            Let's discover your mood →
+          </a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-sun">☀️</span>
+          <span class="hero-cloud">☁️</span>
+          <span class="hero-flower">✿</span>
+          <span class="hero-sparkle">✧</span>
+
+          <div class="hero-note">
+            Your feelings<br />
+            have a place here.
+          </div>
+        </div>
+      </section>
+
+      <!-- MOOD DISCOVERY -->
+      <section class="section discover-section" id="discover">
+        <div class="section-heading">
+          <span class="eyebrow">LET'S CHECK IN</span>
+          <h2>How are you feeling today?</h2>
+          <p>
+            Choose your mood or answer a few questions if you aren't quite sure.
+          </p>
+        </div>
+
+        <div class="choice-cards">
+          <article class="choice-card">
+            <div class="choice-icon">💭</div>
+            <h3>I know my mood</h3>
+            <p>Choose the feeling that describes you right now.</p>
+
+            <button type="button" class="primary-button" id="directMoodBtn">
+              Choose my mood →
+            </button>
+          </article>
+
+          <article class="choice-card">
+            <div class="choice-icon">🧩</div>
+            <h3>Help me figure it out</h3>
+            <p>Answer seven simple questions to get a mood suggestion.</p>
+
+            <button
+              type="button"
+              class="secondary-button"
+              id="questionnaireBtn"
+            >
+              Take the mood quiz →
+            </button>
+          </article>
+        </div>
+
+        <!-- DIRECT MOOD SELECTION -->
+        <div class="panel" id="directMoodPanel" hidden>
+          <div class="panel-heading">
+            <h3>Choose what feels closest.</h3>
+            <p>There is no right or wrong answer.</p>
+          </div>
+
+          <div class="mood-grid">
+            <button type="button" class="mood-option" data-mood="happy">
+              <span>☀️</span>
+              Happy
+            </button>
+
+            <button type="button" class="mood-option" data-mood="sad">
+              <span>🌧️</span>
+              Sad
+            </button>
+
+            <button type="button" class="mood-option" data-mood="stressed">
+              <span>🌪️</span>
+              Stressed
+            </button>
+
+            <button type="button" class="mood-option" data-mood="calm">
+              <span>🌿</span>
+              Calm
+            </button>
+
+            <button type="button" class="mood-option" data-mood="motivated">
+              <span>🚀</span>
+              Motivated
+            </button>
+
+            <button type="button" class="mood-option" data-mood="tired">
+              <span>🌙</span>
+              Tired
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="primary-button"
+            id="discoverBtn"
+            disabled
+          >
+            Discover my recommendations →
+          </button>
+        </div>
+
+        <!-- QUESTIONNAIRE -->
+        <div class="panel quiz-panel" id="questionnairePanel" hidden>
+          <div class="quiz-top">
+            <div>
+              <span class="eyebrow">YOUR MOOD CHECK-IN</span>
+              <p id="questionProgress">Question 1 of 7</p>
+            </div>
+
+            <button
+              type="button"
+              class="close-button"
+              id="closeQuizBtn"
+              aria-label="Close quiz"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="progress-info">
+            <span>Progress</span>
+            <span id="progressPercentage">14%</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <h3 id="questionText"></h3>
+
+          <div class="answer-options" id="questionOptions"></div>
+
+          <div class="quiz-navigation">
+            <button
+              type="button"
+              class="secondary-button"
+              id="backQuestionBtn"
+              disabled
+            >
+              ← Back
+            </button>
+
+            <button
+              type="button"
+              class="primary-button"
+              id="nextQuestionBtn"
+              disabled
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <!-- MOOD RESULT -->
+        <div class="panel result-panel" id="moodResult" hidden>
+          <div class="result-icon" id="resultIcon">☀️</div>
+
+          <span class="eyebrow">YOUR MOOD SUGGESTION</span>
+
+          <h3 id="predictedMood">Happy</h3>
+
+          <p id="moodExplanation"></p>
+
+          <div class="result-actions">
+            <button type="button" class="primary-button" id="confirmMoodBtn">
+              Show my recommendations →
+            </button>
+
+            <button type="button" class="text-button" id="retakeQuizBtn">
+              Retake quiz
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPLORE LIBRARY -->
+      <section class="section explore-section" id="explore">
+        <div class="section-heading">
+          <span class="eyebrow">YOUR LITTLE DISCOVERY LIBRARY</span>
+
+          <h2 id="recommendationTitle">Explore your little mood library.</h2>
+
+          <p id="recommendationMessage">
+            Find something lovely to listen to, read or explore.
+          </p>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="library-search">
+          <span>⌕</span>
+
+          <input
+            type="search"
+            id="librarySearch"
+            placeholder="Search songs, stories, articles..."
+            aria-label="Search recommendations"
+          />
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+        <div class="library-controls">
+          <div class="category-filters" id="categoryFilters">
+            <button type="button" class="filter-btn active" data-category="all">
+              All
+            </button>
+
+            <button type="button" class="filter-btn" data-category="music">
+              🎵 Music
+            </button>
+
+            <button type="button" class="filter-btn" data-category="article">
+              📰 Articles
+            </button>
+
+            <button type="button" class="filter-btn" data-category="fiction">
+              📚 Fiction
+            </button>
+
+            <button type="button" class="filter-btn" data-category="activity">
+              ✨ Activities
+            </button>
+          </div>
+
+          <!-- FICTION GENRES -->
+          <div class="genre-filter-wrap" id="genreFilterWrap" hidden>
+            <label for="fictionGenreFilter">Fiction genre:</label>
+
+            <select id="fictionGenreFilter">
+              <option value="all">All genres</option>
+              <option value="romance">Romance</option>
+              <option value="mystery">Mystery</option>
+              <option value="fantasy">Fantasy</option>
+              <option value="adventure">Adventure</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CONTENT CARDS -->
+        <div class="recommendation-grid" id="recommendationGrid">
+          <div class="empty-state">
+            <div>🌷</div>
+            <h3>Your recommendations are waiting</h3>
+            <p>Choose a mood or explore the library above.</p>
+            <a href="#discover" class="text-link">Discover your mood ↑</a>
+          </div>
+        </div>
+
+        <!-- MUSIC PLAYER -->
+        <div class="music-player-wrap" id="musicPlayerWrap" hidden>
+          <div class="player-heading">
+            <div>
+              <span class="eyebrow">NOW PLAYING</span>
+              <h3 id="nowPlayingTitle">Your mood soundtrack</h3>
+            </div>
+
+            <button
+              type="button"
+              class="close-button"
+              id="closePlayerBtn"
+              aria-label="Close music player"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="video-frame">
+            <iframe
+              id="musicPlayer"
+              title="Moodify music player"
+              src=""
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+
+          <p class="player-note">
+            Music is streamed through YouTube. If playback is unavailable, use
+            the Open on YouTube link on the music card.
+          </p>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section about-section" id="about">
+        <div class="about-content">
+          <span class="eyebrow">A NOTE FROM MOODIFY</span>
+
+          <h2>All your feelings deserve a little space.</h2>
+
+          <p>
+            Moodify is a little corner of the internet where you can explore
+            music, stories, articles and activities based on how you feel. It
+            offers suggestions, not diagnoses. You are always the best judge of
+            your feelings.
+          </p>
+        </div>
+
+        <div class="about-decoration">♡</div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <a href="#home" class="logo">moodify<span>.</span></a>
+
+      <p>Made with a little love and a lot of feelings. ♡</p>
+
+      <p class="footer-small">
+        Moodify is a mood-based discovery project, not a mental health service.
+      </p>
+    </footer>
+  </body>
+</html>
